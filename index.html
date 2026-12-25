@@ -5,6 +5,7 @@
 <title>다르샤나 제리 명상</title>
 <meta name="claude:search" content="호수를 배경으로 한 한국어 명상 미니게임. 물결을 눌러 감정의 이름을 만나고, 호수 깊은 곳의 고요함으로 내려가 감사, 사랑, 평화 같은 선물을 열면 크리스마스트리와 명언이 나타나고, 그 마음을 카드로 만들어 이미지나 링크로 나누거나 간직한다. 선물마다 나무 모양과 음악이 다르다. 새벽 호수와 청록빛 물속 그림. Lake meditation game, Christmas mindfulness.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="ko" href="https://darshana-jeri-meditation.netlify.app/"><link rel="alternate" hreflang="en" href="https://darshana-jeri-meditation.netlify.app/en/">
 <meta name="description" content="호수의 물결을 눌러 마음의 이름을 불러 주세요. 깊은 곳에 당신을 위한 선물이 있어요.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://darshana-jeri-meditation.netlify.app/"><meta property="og:title" content="다르샤나 제리 명상"><meta property="og:description" content="호수의 물결을 눌러 마음의 이름을 불러 주세요. 깊은 곳에 당신을 위한 선물이 있어요.">
 <meta property="og:image" content="https://darshana-jeri-meditation.netlify.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -23,11 +24,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14p
 #world{height:200%;transition:transform 1.5s cubic-bezier(.6,0,.25,1)}
 #world.down{transform:translateY(-50%)}
 .scene{position:relative;height:50%;overflow:hidden}
+#lang{position:fixed;z-index:9;top:10px;left:10px;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:14px;background:#0d3f4cb8;color:#fff;text-decoration:none}
 #sound{position:fixed;z-index:9;top:10px;right:10px;min-height:44px;padding:0 14px;border-radius:99px;font-size:14px;background:#0d3f4cb8;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a id="lang" href="en/" lang="en">English</a>
 <button id="sound" aria-pressed="true">소리 켜짐</button>
 <div id="world">
 

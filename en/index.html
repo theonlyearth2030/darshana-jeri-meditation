@@ -5,7 +5,7 @@
 <title>Darshana Jeri Meditation</title>
 <meta name="claude:search" content="A lake meditation mini-game. Tap ripples to name emotions, sink into the stillness of the deep, open gifts such as gratitude, love and peace, and see a Christmas tree with a quote that can become a card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="alternate" hreflang="ko" href="https://darshana-jeri-meditation.netlify.app/"><link rel="alternate" hreflang="en" href="https://darshana-jeri-meditation.netlify.app/en/">
+<link rel="alternate" hreflang="ko" href="https://darshana-jeri-meditation.netlify.app/"><link rel="alternate" hreflang="en" href="https://darshana-jeri-meditation.netlify.app/en/"><link rel="alternate" hreflang="ja" href="https://darshana-jeri-meditation.netlify.app/ja/">
 <meta name="description" content="Tap the ripples on the lake and name what you feel. A gift is waiting for you in the deep.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://darshana-jeri-meditation.netlify.app/en/"><meta property="og:title" content="Darshana Jeri Meditation"><meta property="og:description" content="Tap the ripples on the lake and name what you feel. A gift is waiting for you in the deep.">
 <meta property="og:image" content="https://darshana-jeri-meditation.netlify.app/en/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -24,13 +24,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14p
 #world{height:200%;transition:transform 1.5s cubic-bezier(.6,0,.25,1)}
 #world.down{transform:translateY(-50%)}
 .scene{position:relative;height:50%;overflow:hidden}
-#lang{position:fixed;z-index:9;top:10px;left:10px;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:14px;background:#0d3f4cb8;color:#fff;text-decoration:none}
+#lang{position:fixed;z-index:9;top:10px;left:10px;display:flex;border-radius:99px;background:#0d3f4cb8}#lang a{display:grid;place-items:center;min-height:44px;padding:0 13px;font-size:14px;color:#fff;text-decoration:none}
 #sound{position:fixed;z-index:9;top:10px;right:10px;min-height:44px;padding:0 14px;border-radius:99px;font-size:14px;background:#0d3f4cb8;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a id="lang" href="../" lang="ko">한국어</a>
+<nav id="lang"><a href="../" lang="ko">한국어</a><a href="../ja/" lang="ja">日本語</a></nav>
 <button id="sound" aria-pressed="true">Sound on</button>
 <div id="world">
 

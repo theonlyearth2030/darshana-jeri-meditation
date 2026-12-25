@@ -5,7 +5,7 @@
 <title>Darshana Jeri Meditation</title>
 <meta name="claude:search" content="A lake meditation mini-game. Tap ripples to name emotions, sink into the stillness of the deep, open gifts such as gratitude, love and peace, and see a Christmas tree with a quote that can become a card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="alternate" hreflang="ko" href="https://darshana-jeri-meditation.netlify.app/"><link rel="alternate" hreflang="en" href="https://darshana-jeri-meditation.netlify.app/en/"><link rel="alternate" hreflang="ja" href="https://darshana-jeri-meditation.netlify.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://darshana-jeri-meditation.netlify.app/"><link rel="alternate" hreflang="en" href="https://darshana-jeri-meditation.netlify.app/en/"><link rel="alternate" hreflang="ja" href="https://darshana-jeri-meditation.netlify.app/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://darshana-jeri-meditation.netlify.app/zh/">
 <meta name="description" content="Tap the ripples on the lake and name what you feel. A gift is waiting for you in the deep.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://darshana-jeri-meditation.netlify.app/en/"><meta property="og:title" content="Darshana Jeri Meditation"><meta property="og:description" content="Tap the ripples on the lake and name what you feel. A gift is waiting for you in the deep.">
 <meta property="og:image" content="https://darshana-jeri-meditation.netlify.app/en/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14p
 </style>
 </head>
 <body>
-<nav id="lang"><a href="../" lang="ko">한국어</a><a href="../ja/" lang="ja">日本語</a></nav>
+<nav id="lang"><a href="../" lang="ko">한국어</a><a href="../ja/" lang="ja">日本語</a><a href="../zh/" lang="zh">中文</a></nav>
 <button id="sound" aria-pressed="true">Sound on</button>
 <div id="world">
 
@@ -347,7 +347,9 @@ function goCard(){stage='card';show();list();$('note').textContent='';$('card').
 $('make').onclick=()=>{$('msg').value=WISH[open];bell(659.3,784);goCard()};
 let tm;$('form').oninput=()=>{clearTimeout(tm);tm=setTimeout(paint,350)};
 $('form').onsubmit=e=>e.preventDefault();
-$('form').addEventListener('focusout',()=>setTimeout(()=>{scrollTo(0,0);document.body.scrollTop=0},50));
+// 입력칸을 옮겨도 화면이 튀지 않게: 칸이 자판에 가릴 때만 살짝 올리고, 입력을 모두 마친 뒤에만 제자리로
+$('form').addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect(),h=innerHeight;if(r.bottom>h*.45)$('card').scrollTop+=r.top-h*.25});
+$('form').addEventListener('focusout',()=>setTimeout(()=>{if(!$('form').contains(document.activeElement)){scrollTo(0,0);document.body.scrollTop=0}},250));
 const store=()=>{try{localStorage.setItem('dj-cards-en',JSON.stringify(shelf));return true}catch(e){return false}};
 function list(){
   $('shelf').innerHTML=shelf.map((c,i)=>`<div><button class="open" data-i="${i}"></button><button class="del" data-i="${i}">Delete</button></div>`).join('');

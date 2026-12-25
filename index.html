@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14p
 @keyframes lamp{from{opacity:.35}to{opacity:1}}
 #tree h2{font-size:22px;color:#ffc4b2}
 #quote{font-size:clamp(21px,5.6vw,29px);line-height:1.5;max-width:22em;margin-top:6px}
-#lit{margin-top:14px;color:#ffe9a8}
+#lit{white-space:pre-line;margin-top:14px;color:#ffe9a8}
 #from{font-size:15px;color:#b9dcd6;margin-top:8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media (prefers-reduced-motion:reduce){.tier{transform:none}}
@@ -287,7 +287,11 @@ function fir(){
 }
 
 const names=()=>met.map(i=>FEEL[i][0]).join(', ');
-let came=false;
+let came=false,who=['',''];
+// 선물 링크 끝에 보내는 사람과 받는 사람 이름을 담는다 (서버에는 저장하지 않음)
+const tag=()=>{const n=[$('by').value.trim(),$('to').value.trim()];return n.join('')?'.'+btoa(String.fromCharCode(...new TextEncoder().encode(n.join('\n')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'x':''};
+const untag=c=>{try{const n=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(c.replace(/x$/,'').replace(/-/g,'+').replace(/_/g,'/')),q=>q.charCodeAt(0))).split('\n');return[(n[0]||'').slice(0,20),(n[1]||'').slice(0,20)]}catch(e){return['','']}};
+const sent=(g,plain)=>{const [by,to]=who;return (to?to+'에게 보내는 '+g+'의 선물':plain)+(by?'\n'+by+' 드림':'')};
 const SLUG=['thanks','love','peace','joy','mercy','hope'],HOME='https://darshana-jeri-meditation.netlify.app/';
 let shelf=[];try{shelf=JSON.parse(localStorage.getItem('dj-cards'))||[]}catch(e){}
 function show(){
@@ -296,7 +300,7 @@ function show(){
   $('calm').classList.toggle('on',stage==='calm'); $('tree').classList.toggle('on',stage==='tree');$('card').classList.toggle('on',stage==='card');
   document.querySelectorAll('.wave').forEach((b,i)=>{const m=met.includes(i);b.classList.toggle('met',m);b.setAttribute('aria-label',m?FEEL[i][0]:`이름 없는 물결 ${i+1}`)});
   $('go').classList.toggle('on',met.length>=3);
-  if(stage==='tree'){const g=GIFT[open];fir();$('name').textContent=g[0];$('quote').textContent=g[3];$('from').textContent=g[4];$('meet').hidden=!came;$('more').textContent=came?'나도 호수에서 시작하기':'다른 선물 열기';$('lit').textContent=came?`당신에게 ${g[0]}의 선물이 도착했어요.`:names()?`내가 품은 ${names()}. 모두 이 나무의 불빛이 되었어요.`:'호수의 모든 물결이 이 나무의 불빛이 되었어요.'}
+  if(stage==='tree'){const g=GIFT[open];fir();$('name').textContent=g[0];$('quote').textContent=g[3];$('from').textContent=g[4];$('meet').hidden=!came;$('more').textContent=came?'나도 호수에서 시작하기':'다른 선물 열기';$('lit').textContent=came?sent(g[0],`당신에게 ${g[0]}의 선물이 도착했어요.`):names()?`내가 품은 ${names()}. 모두 이 나무의 불빛이 되었어요.`:'호수의 모든 물결이 이 나무의 불빛이 되었어요.'}
   $('lights').innerHTML=`가라앉은 빛 ${met.length}개를 호수가 선물로 바꾸었어요.<br>마음이 가는 하나를 열어 보세요.`;
   $('kept').textContent=shelf.length?`간직한 카드 ${shelf.length}장 보기`:'';
 }
@@ -381,7 +385,7 @@ $('save').onclick=async()=>{
   catch(e){$('note').textContent=hold}
 };
 $('copy').onclick=async()=>{
-  const g=GIFT[open],t=[$('to').value.trim()&&$('to').value.trim()+'에게',$('msg').value.trim(),`“${g[3]}” (${g[4]})`,$('by').value.trim()&&$('by').value.trim()+' 드림','선물 열어 보기\n'+HOME+'#gift-'+SLUG[open],'다르샤나 제리 명상\n유튜브 '+CH+'\n인스타그램 '+IG].filter(Boolean).join('\n\n');
+  const g=GIFT[open],t=[$('to').value.trim()&&$('to').value.trim()+'에게',$('msg').value.trim(),`“${g[3]}” (${g[4]})`,$('by').value.trim()&&$('by').value.trim()+' 드림','선물 열어 보기\n'+HOME+'#gift-'+SLUG[open]+tag(),'다르샤나 제리 명상\n유튜브 '+CH+'\n인스타그램 '+IG].filter(Boolean).join('\n\n');
   if(!window.claude&&navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);$('note').textContent='메시지와 링크를 복사했어요. 대화창에 붙여 넣어 보내 주세요.'}
   catch(e){$('note').textContent='복사하지 못했어요. 전하는 말을 길게 눌러 복사해 주세요.'}
@@ -409,7 +413,7 @@ if(!still){const loop=t=>{if(stage==='lake')left=t;if(t-left<1600)draw(t);reques
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({met,stage,open,to:$('to').value,by:$('by').value,msg:$('msg').value}));
 function gift(){
-  const i=SLUG.indexOf(location.hash.replace('#gift-',''));if(i<0)return false;
+  const [k,c]=location.hash.replace('#gift-','').split('.'),i=SLUG.indexOf(k);if(i<0)return false;who=untag(c);
   open=i;came=true;met=[];stage='tree';show();
   addEventListener('pointerdown',()=>{if(came&&!tune)addEventListener('click',()=>{if(came&&!tune&&stage!=='lake')music(open)},{once:true})},{once:true});
   return true;

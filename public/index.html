@@ -26,7 +26,8 @@ section{padding:52px max(20px,calc(50vw - 330px))}
 
 <style>
 #top{position:relative;min-height:min(100svh,860px);padding:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#0b1420,#121e2c 34%,#27405a 62%)}
-#dawn{position:absolute;inset:0 0 34%;background:linear-gradient(transparent 20%,#7d6a7a 62%,#e8a86a 88%,#ffd98a);opacity:var(--dawn,.12);transition:opacity 2s}
+#top{--lk:max(250px,30svh)}
+#dawn{position:absolute;inset:0 0 var(--lk);background:linear-gradient(transparent 20%,#7d6a7a 62%,#e8a86a 88%,#ffd98a);opacity:var(--dawn,.12);transition:opacity 2s}
 #top header{position:relative;padding:18px 20px 0;text-align:center}
 #top header img{width:84px;height:auto;display:block;margin:0 auto 10px}
 #top h1{font-size:clamp(30px,8.4vw,44px)}
@@ -42,7 +43,7 @@ section{padding:52px max(20px,calc(50vw - 330px))}
 .star.now .core{fill:var(--gold)}.star.now{color:#fff;font-weight:700}.star.now .ring{opacity:1;animation:ring 2.4s ease-out infinite}
 .ring{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0;transform-origin:26px 26px}
 @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.25);opacity:0}}@keyframes tw{to{opacity:.38}}
-#lake{position:relative;height:34%;min-height:236px;background:linear-gradient(#31536b,#1b3347 45%,#121e2c)}
+#lake{position:relative;flex:none;height:var(--lk);background:linear-gradient(#31536b,#1b3347 45%,#121e2c)}
 #lake canvas{position:absolute;inset:0;width:100%;height:100%}
 #hill{position:absolute;left:0;bottom:100%;width:100%;height:64px;display:block}
 #act{position:relative;padding:26px 20px 28px;text-align:center;display:grid;justify-items:center;gap:12px;text-shadow:0 1px 8px #0b1420}

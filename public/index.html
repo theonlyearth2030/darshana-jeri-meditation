@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>소울싱크 페스타 2027</title>
+<meta name="description" content="1월 1일부터 7일까지, 매일 소울싱크하고 별을 하나씩 밝혀요. 일곱 밤이 지나면 별자리가 이어져요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:url" content="https://darshana-jeri-meditation.netlify.app/"><meta property="og:title" content="소울싱크 페스타 2027">
+<meta property="og:description" content="1월 1일부터 7일까지, 매일 소울싱크하고 별을 하나씩 밝혀요."><meta property="og:image" content="https://darshana-jeri-meditation.netlify.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#121e2c;--gold:#dfb500;--glow:#ffe9a0;--ivory:#fffff2;--ink:#231815;--soft:#c3cfda}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}h1,h2,h3{line-height:1.3;font-weight:700}
+button,a.btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:10px 26px;border-radius:99px;font-weight:700;text-align:center}
+.btn.main{background:var(--gold);color:var(--ink)}.btn.line{box-shadow:inset 0 0 0 1.5px currentColor}.btn[disabled]{opacity:.5}
+:is(button,a,input,textarea):focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{padding:52px max(20px,calc(50vw - 330px))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;min-height:min(100svh,860px);padding:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#0b1420,#121e2c 34%,#27405a 62%)}
+#dawn{position:absolute;inset:0 0 34%;background:linear-gradient(transparent 20%,#7d6a7a 62%,#e8a86a 88%,#ffd98a);opacity:var(--dawn,.12);transition:opacity 2s}
+#top header{position:relative;padding:18px 20px 0;text-align:center}
+#top header img{width:84px;height:auto;display:block;margin:0 auto 10px}
+#top h1{font-size:clamp(30px,8.4vw,44px)}
+#top header p{color:var(--glow);font-weight:500}
+#sky{position:relative;flex:1;min-height:230px;width:min(100%,660px);margin:0 auto}
+#lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#lines path{fill:none;stroke:var(--glow);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.16}
+#lines path.on{opacity:.9}
+.star{position:absolute;width:56px;height:70px;margin:-28px;display:grid;justify-items:center;align-content:start;font-size:14px;line-height:1.1;color:var(--soft);text-shadow:0 0 5px #0b1420,0 1px 2px #0b1420}
+.star svg{width:52px;height:52px;overflow:visible}
+.star .core{fill:#5f7287;transition:fill 1s}.star .halo{fill:var(--glow);opacity:0;transition:opacity 1s}
+.star.lit .core{fill:var(--glow)}.star.lit .halo{opacity:.2;animation:tw 3s ease-in-out infinite alternate}.star.lit{color:var(--glow)}
+.star.now .core{fill:var(--gold)}.star.now{color:#fff;font-weight:700}.star.now .ring{opacity:1;animation:ring 2.4s ease-out infinite}
+.ring{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0;transform-origin:26px 26px}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.25);opacity:0}}@keyframes tw{to{opacity:.38}}
+#lake{position:relative;height:34%;min-height:236px;background:linear-gradient(#31536b,#1b3347 45%,#121e2c)}
+#lake canvas{position:absolute;inset:0;width:100%;height:100%}
+#hill{position:absolute;left:0;bottom:100%;width:100%;height:64px;display:block}
+#act{position:relative;padding:26px 20px 28px;text-align:center;display:grid;justify-items:center;gap:12px;text-shadow:0 1px 8px #0b1420}
+#act .btn{text-shadow:none}#act b{font-size:20px}
+#who{font-size:15px;color:var(--soft);min-height:44px}
+</style>
+<section id="top">
+  <div id="dawn"></div>
+  <header><img src="logo.png" alt="ONENESS KOREA" width="480" height="192"><h1>소울싱크 페스타</h1><p>2027. 1. 1 – 1. 7</p></header>
+  <div id="sky"><svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  <div id="lake">
+    <svg id="hill" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V34Q90 4 190 32T400 40T620 22T800 36V64Z" fill="#27435a"/><path d="M0 64V52Q130 34 260 50T540 52T800 48V64Z" fill="#1c3448"/></svg>
+    <canvas id="water" aria-hidden="true"></canvas>
+    <div id="act"><p id="msg" aria-live="polite"></p><button class="btn main" id="go">시작하기</button><button id="who"></button></div>
+  </div>
+</section>
+
+<style>
+#rooms{background:var(--ivory);color:var(--ink)}
+#rooms h2,#how h2,#us h2{font-size:27px;margin-bottom:6px}
+#list{margin:22px 0 0;padding:0;list-style:none;border-top:2px solid #968e6e}
+#list li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #dcdcc0}
+#list time{font-size:26px;font-weight:700;color:#8a6700;font-variant-numeric:tabular-nums}
+#list small{display:block;font-size:14px;color:#6b5f58}
+#list .btn{background:var(--ink);color:var(--ivory);padding:8px 18px;min-height:46px;font-size:16px}
+#list .next .btn{background:var(--gold);color:var(--ink)}
+#rooms .foot{margin-top:16px;font-size:15px;color:#6b5f58}
+</style>
+<section id="rooms">
+  <h2>미트라와 함께하기</h2>
+  <p>누르면 미트라의 줌 방으로 바로 들어가요.</p>
+  <ul id="list"><li>시간표를 불러오고 있어요.</li></ul>
+  <p class="foot">한국 시간이에요. 새로 정해지는 시간은 여기에 저절로 올라와요.</p>
+</section>
+
+<style>
+#how ol{margin:22px 0;padding:0;list-style:none;display:grid;gap:18px}
+#how li{display:grid;grid-template-columns:44px 1fr;align-items:start}
+#how li>i{font:400 38px/1 "Noto Sans KR",sans-serif;color:var(--gold)}
+#how li b{display:block;font-size:19px;line-height:1.4}#how li span{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#wish{background:#1d3145}
+#wish h2{font-size:27px;margin-bottom:8px}#wish .btn{margin-top:18px}
+#us{background:#0d1722}
+#folk{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px}
+#folk li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #2b3f52;padding:8px 0}
+#folk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#folk em{flex:none;font-style:normal;color:var(--glow);font-size:15px}
+footer{padding:34px 20px max(40px,env(safe-area-inset-bottom));text-align:center;background:#0d1722;font-size:14px;color:var(--soft)}
+footer img{width:96px;height:auto;margin-bottom:10px}
+</style>
+<section id="how">
+  <h2>소울싱크 6단계</h2>
+  <p>편안히 앉아 손바닥을 위로 두고, 숨 한 번마다 엄지를 손가락 끝에 하나씩 대며 세요.</p>
+  <ol id="steps"></ol>
+  <div class="row"><button class="btn main" id="practice">화면 따라 해 보기</button><button class="btn line" id="film">명상 영상 보기</button></div>
+</section>
+<section id="wish">
+  <h2>에캄에 보내는 나의 의도</h2>
+  <p>새해에 품고 싶은 의도를 패들릿에 적어 주세요. 에캄에서 1월 1일부터 7일까지 모든 의도를 위해 특별한 기도를 올립니다.</p>
+  <a class="btn main" target="_blank" rel="noopener" href="https://padlet.com/theonenessmovement/soul-sync-fest-intentions-to-ekam-ekfpnjh5di7d850m">의도 적으러 가기</a>
+</section>
+<section id="us">
+  <h2>함께하는 호수</h2>
+  <p id="sum">첫 번째 빛을 기다리고 있어요.</p>
+  <ul id="folk"></ul>
+  <button class="btn line" id="all" hidden style="margin-top:18px">모두 보기</button>
+</section>
+<footer><img src="logo.png" alt="ONENESS KOREA" width="480" height="192"><p>소울싱크 페스타 2027</p></footer>
+
+<style>
+dialog{width:min(100%,480px);max-width:100%;max-height:92dvh;margin:auto;border:0;padding:26px 22px 26px;border-radius:22px;background:var(--ivory);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0b1420c7}
+dialog h2{font-size:24px;padding-right:44px}
+.x{position:absolute;right:10px;top:12px;width:46px;height:46px;font-size:26px;line-height:1}
+dialog :is(input,textarea){display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #968e6e;border-radius:12px;background:#fff;color:var(--ink);font:17px/1.5 "Noto Sans KR",sans-serif;resize:none}
+dialog :focus-visible{outline-color:#a67c12}
+dialog label{display:block;margin-top:16px;font-weight:500}dialog .btn{width:100%;margin-top:14px}
+.err{color:#a3261b;font-weight:500;margin-top:12px}.err:empty{display:none}
+.dim{color:#6b5f58;font-size:15px;margin-top:8px}
+fieldset{border:0;margin:18px 0 0;padding:0}legend{font-weight:700;padding:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;position:relative}.chips input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid #968e6e;font-weight:500}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--ivory)}.chips input:focus-visible+span{outline:3px solid #a67c12;outline-offset:2px}
+</style>
+<dialog id="dJoin" aria-labelledby="hJoin"><button class="x" aria-label="닫기">×</button>
+  <h2 id="hJoin">별명으로 들어오기</h2><p class="dim">다른 휴대폰에서도 같은 별명과 숫자로 이어서 할 수 있어요. 별명은 함께하는 호수에 보여요.</p>
+  <form id="fJoin"><label>별명<input id="nick" maxlength="12" autocomplete="off" required></label><label>나만 아는 숫자 4자리<input id="num" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>
+  <p class="dim">은행이나 휴대폰 비밀번호와 다른 숫자로 정해 주세요.</p><p class="err" role="alert"></p><button class="btn main">들어가기</button></form></dialog>
+<dialog id="dDay" aria-labelledby="hDay"><button class="x" aria-label="닫기">×</button>
+  <h2 id="hDay"></h2><fieldset><legend>지금 마음은 어떤가요?</legend><div class="chips" id="cBefore"></div></fieldset>
+  <fieldset><legend>어떻게 함께할까요?</legend></fieldset>
+  <button class="btn main" id="mRoom" style="margin-top:0">미트라 방에서 함께</button><button class="btn line" id="mSelf">화면 따라 하기</button><button class="btn line" id="mFilm">영상 보며 하기</button><button class="btn line" id="mDone">이미 했어요</button></dialog>
+<dialog id="dRec" aria-labelledby="hRec"><button class="x" aria-label="닫기">×</button>
+  <h2 id="hRec">명상을 마쳤어요</h2><form id="fRec"><fieldset><legend>지금 마음은 어떤가요?</legend><div class="chips" id="cAfter"></div></fieldset>
+  <label>한 줄 소감 (나만 볼 수 있어요)<textarea id="note" rows="2" maxlength="100"></textarea></label><p class="err" role="alert"></p><button class="btn main">오늘의 별 밝히기</button></form></dialog>
+<dialog id="dFilm" aria-label="소울싱크 명상 영상"><button class="x" aria-label="닫기">×</button><h2>소울싱크 명상 영상</h2><div id="tube" style="aspect-ratio:16/9;margin-top:16px;background:#000"></div><p class="dim">재생이 안 되면 <a href="https://youtu.be/6ejGSGlnxPE" target="_blank" rel="noopener" style="color:#8a6700">유튜브에서 열기</a></p><button class="btn main" id="filmEnd">다 했어요</button></dialog>
+
+<style>
+#dGift{background:linear-gradient(#0b1420,#27405a);color:var(--ivory);text-align:center}
+#dGift img{display:block;width:min(100%,300px);aspect-ratio:4/5;margin:14px auto 0;border-radius:14px;background:#121e2c;-webkit-touch-callout:default}
+#dGift .dim{color:var(--soft)}#dGift h2{padding:0 34px}
+#dSync{width:100%;height:100dvh;max-height:none;border-radius:0;background:linear-gradient(#0b1420,#1d3145 60%,#27435a);color:var(--ivory);text-align:center;padding:0}
+#dSync[open]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 22px max(26px,env(safe-area-inset-bottom))}
+#dSync h2{padding:0 40px}#say{max-width:22em;margin:8px auto 0;color:var(--soft);min-height:5em}
+#orb{position:relative;width:min(58vw,34vh,260px);aspect-ratio:1;display:grid;place-items:center}
+#orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe9a0,#dfb500 45%,#dfb50000 72%);transform:scale(var(--s,.45));opacity:.85;transition:transform var(--t,4s) ease-in-out}
+#orb b{position:relative;font-size:22px;color:var(--ink)}
+#dots{display:flex;gap:10px;justify-content:center;min-height:16px;margin:0 0 14px}#dots i{width:12px;height:12px;border-radius:50%;background:#4a6076}#dots i.on{background:var(--gold)}
+#dSync .row{justify-content:center}#dSync .btn{width:auto;margin:0}
+</style>
+<dialog id="dGift" aria-labelledby="hGift"><button class="x" aria-label="닫기">×</button><h2 id="hGift"></h2><p id="gSub" class="dim"></p><img id="pic" alt="오늘의 별 카드"><p class="dim" id="gNote" aria-live="polite"></p><button class="btn main" id="gSave">카드 저장하고 나누기</button><button class="btn line" id="gCert">7일 완주 증서 보기</button></dialog>
+<dialog id="dSync" aria-labelledby="sName"><button class="x" aria-label="그만하기">×</button><div><h2 id="sName"></h2><p id="say"></p></div><div id="orb"><b id="cue"></b></div><div><div id="dots" aria-hidden="true"></div><div class="row"><button class="btn line" id="sPause">잠시 멈춤</button><button class="btn main" id="sNext">다음 단계</button></div></div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
